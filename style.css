@@ -1,0 +1,395 @@
+:root {
+  color-scheme: light;
+  --page: #f7f6f2;
+  --surface: #ffffff;
+  --text: #232722;
+  --muted: #6d746c;
+  --line: #dfe3dc;
+  --green: #16754a;
+  --green-soft: #e3f2e9;
+  --blue: #376e9f;
+  --orange: #b96730;
+  --bar: #cfd5cf;
+  --shadow: 0 4px 18px rgba(29, 43, 34, 0.07);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "Hiragino Sans", "Yu Gothic UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--page);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 28px 16px calc(40px + env(safe-area-inset-bottom));
+}
+
+.page-header {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.85rem, 8vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.page-header .header-description {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.page-header .header-note {
+  margin-top: 8px;
+  margin-bottom: 0;
+  padding-left: 10px;
+  color: var(--green);
+  border-left: 3px solid var(--green);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.product-card,
+.results-section {
+  margin-bottom: 18px;
+  padding: 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.product-list {
+  display: grid;
+  gap: 18px;
+}
+
+.product-list .product-card {
+  margin-bottom: 0;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.product-mark {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 12px;
+  color: white;
+  background: var(--product-color, var(--blue));
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.card-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.card-heading h2 {
+  margin-bottom: 2px;
+  font-size: 1.28rem;
+}
+
+.card-heading p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.product-card h3 {
+  margin: 24px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  color: #3e443e;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.field small {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.field-help {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.field input {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 12px;
+  color: var(--text);
+  background: #fbfcfa;
+  border: 1px solid #cbd1ca;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.field input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(22, 117, 74, 0.13);
+}
+
+.field input::placeholder {
+  color: #a1a7a0;
+}
+
+.basis-field {
+  margin-bottom: 14px;
+}
+
+.action-row {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 28px;
+}
+
+.add-button {
+  width: 100%;
+  margin-top: 4px;
+  color: var(--green);
+  background: var(--green-soft);
+  border: 1px dashed #8bb99f;
+}
+
+.add-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.product-limit {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.remove-product {
+  min-height: 38px;
+  padding: 7px 11px;
+  color: #7d4b42;
+  background: #fff;
+  border: 1px solid #d8bdb7;
+  border-radius: 9px;
+  font-size: 0.82rem;
+}
+
+button {
+  min-height: 54px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.primary-button {
+  color: #fff;
+  background: var(--green);
+  border: 1px solid var(--green);
+}
+
+.secondary-button {
+  color: #4d544d;
+  background: transparent;
+  border: 1px solid #bcc3bb;
+}
+
+.results-section {
+  min-height: 180px;
+  scroll-margin-top: 12px;
+}
+
+.results-heading {
+  margin-bottom: 18px;
+}
+
+.results-heading h2 {
+  margin-bottom: 8px;
+  font-size: 1.45rem;
+}
+
+.results-heading > p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.result-list {
+  display: grid;
+  gap: 14px;
+}
+
+.result-card {
+  padding: 16px 14px;
+  background: #fafbf9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.result-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.result-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.preference {
+  color: var(--muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.bar-row + .bar-row {
+  margin-top: 12px;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 0.88rem;
+}
+
+.bar-label strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-label span {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  height: 14px;
+  overflow: hidden;
+  background: #e9ece8;
+  border-radius: 999px;
+}
+
+.bar-fill {
+  min-width: 3px;
+  height: 100%;
+  background: var(--bar-color, var(--bar));
+  border-radius: inherit;
+}
+
+.bar-row.is-preferred .bar-label {
+  color: var(--green);
+}
+
+.bar-row.is-preferred .bar-fill {
+  background: var(--green);
+}
+
+.result-verdict {
+  margin: 13px 0 0;
+  padding-top: 12px;
+  color: var(--green);
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.empty-state {
+  margin: 8px 0 0;
+  padding: 22px 10px;
+  color: var(--muted);
+  border: 1px dashed #cbd1ca;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media (min-width: 620px) {
+  .page-shell {
+    padding-top: 46px;
+  }
+
+  .product-card,
+  .results-section {
+    padding: 24px;
+  }
+
+  .action-row {
+    grid-template-columns: 2fr 1fr;
+  }
+}
