@@ -90,7 +90,7 @@ function createProductCard(index) {
     </div>
     <div class="field-group product-basic-fields">
       <label class="field field-wide">
-        <span>商品名</span>
+        <span>商品名 <small>任意</small></span>
         <input
           data-product-index="${index}"
           data-field="name"
